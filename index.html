@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Mission Brief</title>
+
+    <!-- Google Fonts: Montserrat & Roboto -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    
+    <!-- AOS (Animate On Scroll) Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <style>
+        /* --- Global Styles & Resets --- */
+        :root {
+            --bg-color: #F8F9FA;
+            --text-color: #212529;
+            --primary-accent: #007BFF;
+            --secondary-accent: #17A2B8;
+            --dark-accent: #343A40;
+            --card-bg: #FFFFFF;
+            --highlight-bg: #eef7ff;
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        /* --- Layout --- */
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+        }
+
+        /* --- Header --- */
+        .page-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding: 2rem 1rem;
+        }
+
+        .page-header h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2.5rem;
+            color: var(--primary-accent);
+            margin-bottom: 0.5rem;
+        }
+
+        .page-header p {
+            font-size: 1.1rem;
+            color: #6c757d;
+        }
+
+        /* --- Section Cards --- */
+        .mission-section {
+            background-color: var(--card-bg);
+            padding: 2rem;
+            border-radius: 12px;
+            margin-bottom: 2.5rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.07);
+            border-top: 5px solid var(--primary-accent);
+        }
+        
+        .section-header {
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        .section-icon {
+            font-size: 2.5rem;
+            color: var(--primary-accent);
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .mission-section h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.75rem;
+            color: var(--text-color);
+        }
+
+        /* --- Section 1 & 5 List Items --- */
+        .tool-list, .investigator-list {
+            list-style: none;
+            padding: 0;
+            margin-top: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .tool-list li, .investigator-list li {
+            background-color: #F8F9FA;
+            border-left: 4px solid var(--secondary-accent);
+            padding: 1rem;
+            border-radius: 8px;
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+        
+        .tool-list .bullet-icon, .investigator-list .bullet-icon {
+            color: var(--primary-accent);
+            font-size: 1.25rem;
+            margin-top: 0.2rem;
+        }
+        
+        /* --- Section 2 Layout --- */
+        .two-column-layout {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        .column {
+            flex: 1;
+            padding: 1.5rem;
+            border-radius: 8px;
+            background-color: #F8F9FA;
+        }
+
+        .column h3 {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-family: 'Montserrat', sans-serif;
+            color: var(--text-color);
+            margin-bottom: 1rem;
+        }
+
+        .column ul {
+            list-style: none;
+            text-align: left;
+        }
+
+        .column li {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem; /* Increased gap for better spacing */
+            margin-bottom: 0.5rem;
+        }
+        
+        .column li .fa-check {
+            color: var(--secondary-accent);
+            margin-top: 0.25rem;
+        }
+
+        /* --- Section 4 Layout --- */
+        .team-rule-box {
+            background-color: var(--highlight-bg);
+            border: 2px dashed var(--primary-accent);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-top: 1.5rem;
+            text-align: center;
+        }
+        
+        .team-rule-box .rule-icon {
+            font-size: 2rem;
+            color: var(--primary-accent);
+        }
+        
+        .team-rule-box p {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-top: 0.5rem;
+        }
+
+        /* --- Toolkit Buttons (Section 3) --- */
+        .cta-button-container {
+            margin-top: 1.5rem;
+            text-align: center;
+        }
+        .cta-button-group {
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .cta-button-group p {
+            margin-bottom: 0.75rem;
+            font-weight: 700;
+        }
+
+        .cta-button {
+            display: inline-block;
+            width: 100%;
+            max-width: 320px;
+            padding: 12px 24px;
+            color: #FFFFFF;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+            transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .cta-button.freckle { background-color: var(--secondary-accent); } /* Teal for required action */
+        .cta-button.tutor { background-color: var(--primary-accent); } /* Blue for important help */
+        .cta-button.udemy { background-color: var(--dark-accent); } /* Dark professional for optional */
+
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        /* --- Footer --- */
+        .page-footer {
+            text-align: center;
+            padding: 2rem 1rem;
+            margin-top: 2rem;
+            font-size: 0.9rem;
+            color: #6c757d;
+        }
+        
+        /* --- Responsive Adjustments --- */
+        @media (min-width: 768px) {
+            .page-header h1 {
+                font-size: 3rem;
+            }
+            .mission-section {
+                padding: 2.5rem;
+            }
+            .two-column-layout {
+                flex-direction: row;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="page-header">
+        <h1>Your Mission Brief</h1>
+        <p>Your guide to taking control of your learning journey.</p>
+    </header>
+
+    <main class="container">
+
+        <!-- Section 1: See Math as a Tool -->
+        <section class="mission-section" data-aos="fade-up">
+            <div class="section-header">
+                <i class="fas fa-tools section-icon"></i>
+                <h2>1. See Math as a Tool, Not Just a Subject</h2>
+            </div>
+            <ul class="tool-list">
+                <li><i class="fas fa-cash-register bullet-icon"></i><span><strong>Is it a fair price?</strong> Use unit rates to check if the “family size” bag of chips is actually a better deal. The math reveals the truth.</span></li>
+                <li><i class="fas fa-dice bullet-icon"></i><span><strong>Is it a fair game?</strong> Use probability to figure out the real odds in games. You'll learn to spot the difference between skill and pure luck.</span></li>
+                <li><i class="fas fa-ruler-combined bullet-icon"></i><span><strong>Can you build it?</strong> Use proportions and geometry to plan a project right the first time so you don’t have to start over.</span></li>
+            </ul>
+        </section>
+
+        <!-- Section 2: Your Brain is a Muscle -->
+        <section class="mission-section" data-aos="fade-up" data-aos-delay="100">
+            <div class="section-header">
+                <i class="fas fa-dumbbell section-icon"></i>
+                <h2>2. Your Brain is a Muscle. Give It a Workout.</h2>
+            </div>
+            <div class="two-column-layout">
+                <div class="column">
+                    <h3><i class="fas fa-cogs"></i> The Workout</h3>
+                    <ul>
+                        <li><i class="fas fa-check"></i>Struggle is not failure.</li>
+                        <li><i class="fas fa-check"></i>It's your brain building connections.</li>
+                        <li><i class="fas fa-check"></i>It feels hard because it's working.</li>
+                    </ul>
+                </div>
+                <div class="column">
+                     <h3><i class="fas fa-lightbulb"></i> The Growth</h3>
+                     <ul>
+                        <li><i class="fas fa-check"></i>The "aha!" moment is you leveling up.</li>
+                        <li><i class="fas fa-check"></i>Your mind gets tougher and more patient.</li>
+                        <li><i class="fas fa-check"></i>You learn how to attack any hard problem.</li>
+                     </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: You Have a Learning Toolkit -->
+        <section class="mission-section" data-aos="fade-up" data-aos-delay="100">
+            <div class="section-header">
+                <i class="fas fa-toolbox section-icon"></i>
+                <h2>3. You Have a Learning Toolkit. Use It.</h2>
+            </div>
+            <div class="cta-button-container">
+                <div class="cta-button-group">
+                    <p>Required: Freckle Practice</p>
+                    <a href="https://ian-gornall.github.io/freckle-guide/" target="_blank" class="cta-button freckle">View Freckle Strategy Guide <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="cta-button-group">
+                    <p>For Extra Help: Free Tutoring</p>
+                    <a href="https://www.brainfuse.com/highed/helpNow.asp?a_id=622CFA22&ss=&r=" target="_blank" class="cta-button tutor">Access Live Tutors <i class="fas fa-user-headset"></i></a>
+                </div>
+                <div class="cta-button-group">
+                    <p>For the Curious: Udemy</p>
+                    <a href="https://www.udemy.com/courses/teaching-and-academics/math/" target="_blank" class="cta-button udemy">Explore Udemy Courses <i class="fas fa-rocket"></i></a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: The Pro Strategy: Teach to Learn -->
+        <section class="mission-section" data-aos="fade-up" data-aos-delay="100">
+            <div class="section-header">
+                <i class="fas fa-hands-helping section-icon"></i>
+                <h2>4. The Pro Strategy: Teach to Learn</h2>
+            </div>
+            <p style="text-align:center;">This is the most powerful tool you have. The fastest way to lock in a skill is to explain it to someone else.</p>
+            <div class="team-rule-box">
+                <i class="fas fa-bullhorn rule-icon"></i>
+                <p>Team Rule: We don’t let teammates stay stuck.</p>
+            </div>
+        </section>
+
+        <!-- Section 5: Become a Problem Investigator -->
+        <section class="mission-section" data-aos="fade-up" data-aos-delay="100">
+            <div class="section-header">
+                <i class="fas fa-search-plus section-icon"></i>
+                <h2>5. The Final Goal: Become a Problem Investigator</h2>
+            </div>
+            <ul class="investigator-list">
+                <li><i class="fas fa-question-circle bullet-icon"></i><span>Ask <strong>“What if?”</strong>: “What if I change this number? How does that impact the result? Is there a pattern here?”</span></li>
+                <li><i class="fas fa-route bullet-icon"></i><span>Ask <strong>“Is there a different strategy?”</strong>: “Could I draw this problem to see it more clearly? Is there a more direct path?”</span></li>
+                <li><i class="fas fa-globe bullet-icon"></i><span>Ask <strong>“Where else does this work?”</strong>: “Where can I spot this tool being used today—at the store, in the news, or on my phone?”</span></li>
+            </ul>
+        </section>
+
+    </main>
+    
+    <footer class="page-footer">
+        <p>The direction of this class is now yours to decide. Look out for each other, stay curious, and see what you can accomplish.</p>
+    </footer>
+
+    <!-- AOS (Animate On Scroll) JavaScript -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+      AOS.init({
+        duration: 800,
+        once: true,
+      });
+    </script>
+
+</body>
+</html>
